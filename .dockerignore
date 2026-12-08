@@ -1,0 +1,14 @@
+# Seuls le wrapper Gradle, les fichiers de build et src/ sont utiles à l'image.
+.git
+.gradle
+build
+bin
+out
+.idea
+.vscode
+*.iml
+docs
+*.md
+Dockerfile
+.dockerignore
+.env

@@ -1,0 +1,35 @@
+# Environnement local : base PostgreSQL + backend CineApp.
+# Démarrage : docker compose up --build
+# Les identifiants ont des valeurs par défaut pour le développement ; on peut les surcharger dans un fichier .env.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cineapp}
+      POSTGRES_USER: ${POSTGRES_USER:-cineapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cineapp}
+    ports:
+      - "5432:5432"            # accès depuis la machine (client SQL, application lancée avec Gradle)
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-cineapp}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-cineapp}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-cineapp}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy   # attend que PostgreSQL accepte les connexions
+
+volumes:
+  db-data:
