@@ -6,7 +6,10 @@ Application de gestion de cinéma. Projet personnel d'apprentissage de la **Clea
 ## Stack
 
 - Java 21, Spring Boot 4, Gradle (wrapper `./gradlew`)
-- Spring Web MVC, Spring Data JPA, Bean Validation, Spring Security, springdoc-openapi
+- Spring Web MVC, Spring Data JPA, Bean Validation, springdoc-openapi
+- PostgreSQL 16, Docker Compose
+- Spring Security : **désactivé pour l'instant** (dépendances commentées dans `build.gradle`), il sera réactivé
+  avec l'authentification. Ne pas l'utiliser ni le réactiver sans demande.
 - Lombok (uniquement dans `infrastructure`)
 
 ## Commandes
@@ -14,13 +17,18 @@ Application de gestion de cinéma. Projet personnel d'apprentissage de la **Clea
 - Compiler et tester : `./gradlew build`
 - Lancer les tests : `./gradlew test`
 - Lancer un test précis : `./gradlew test --tests 'fr.ludovicprouxdev.cineapp.film.domain.entity.FilmTest'`
-- Démarrer l'application : `./gradlew bootRun`
+- Démarrer la base et le backend : `docker compose up --build -d` (API sur http://127.0.0.1:8080,
+  Swagger UI sur http://127.0.0.1:8080/swagger-ui.html, base sur `127.0.0.1:5432`)
+- Arrêter : `docker compose down` (`-v` efface aussi les données)
+- Les identifiants de la base sont dans `.env` (non versionné, modèle : `.env.example`)
 
 ## État du projet
 
 - Le développement n'a pas commencé : seul `CineappApplication` existe.
 - Premier bounded context prévu : `film`. Les autres (`salle`, `seance`, `reservation`) sont des pistes non validées.
-- Aucune base de données n'est encore configurée : le test `CineappApplicationTests.contextLoads` ne peut pas passer en l'état.
+- La connexion à la base n'est fournie que par Docker Compose (variables `SPRING_DATASOURCE_*`) :
+  `application.properties` n'en contient pas, donc `./gradlew bootRun` et le test `CineappApplicationTests.contextLoads`
+  échouent en dehors des conteneurs.
 
 ## Architecture
 
