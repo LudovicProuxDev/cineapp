@@ -63,6 +63,20 @@ La référence est `docs/ARCHITECTURE.md` : la lire avant de créer ou déplacer
 
 ## Tests
 
+Le projet se développe en **TDD** (Test-Driven Development) : **les tests s'écrivent avant le code**.
+
+1. **Test d'abord** : écrire le test qui décrit le comportement attendu, et le faire valider par l'utilisateur.
+2. **Code ensuite** : écrire le code minimal qui satisfait ce test, sans anticiper les tests suivants.
+3. **Refactoriser** : améliorer le code et les tests une fois la fonctionnalité en place.
+
+- **Les tests ne sont exécutés qu'une fois la fonctionnalité terminée** (choix de l'utilisateur) : ne pas les lancer
+  après chaque cycle. À la fin de la fonctionnalité, lancer toute la suite et corriger jusqu'à ce qu'elle passe.
+- Pas de code de production sans un test qui l'exige ; un comportement (une règle métier) par test.
+- Nom des tests en français, décrivant la règle : `retirer_un_film_deja_retire_est_refuse()`.
+- Commencer par le domaine (tests unitaires sans Spring), puis remonter vers les autres couches.
+
+Organisation :
+
 - Les tests reprennent l'arborescence du code (`src/test/java/.../film/domain/entity/FilmTest.java`).
 - `domain` et `application` : JUnit + AssertJ, sans Spring, avec des repositories en mémoire.
 - `infrastructure` : `@DataJpaTest` ; `interfaces` : `@WebMvcTest`.
@@ -72,6 +86,7 @@ La référence est `docs/ARCHITECTURE.md` : la lire avant de créer ou déplacer
 
 - **Discuter avant de coder** : présenter les options, leurs avantages et inconvénients, une recommandation,
   et attendre la validation avant de créer des fichiers ou de prendre une décision d'architecture.
-- Avancer petit à petit, en commençant par le domaine, en expliquant les notions Java/Spring/DDD rencontrées.
+- Avancer petit à petit en TDD (voir « Tests »), en commençant par le domaine et en expliquant les notions
+  Java/Spring/DDD rencontrées.
 - Mettre à jour `docs/ARCHITECTURE.md` quand une décision d'architecture change.
 - **Git** : commits directement sur `main`, messages en français ; ne jamais pousser sans demande explicite.
